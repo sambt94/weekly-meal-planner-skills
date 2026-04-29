@@ -1,0 +1,13 @@
+{
+  "name": "weekly-meal-planner",
+  "description": "Weekly meal planning skills for households running on Notion + Claude. Pair with the Weekly Meal Planner Notion template — plan the week, swap meals mid-stream, build a shopping list, save new recipes from URLs, and log what you actually cooked.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Sam Beattie",
+    "email": "sambt94@icloud.com"
+  },
+  "homepage": "https://github.com/sambt94/weekly-meal-planner-skills",
+  "repository": "https://github.com/sambt94/weekly-meal-planner-skills",
+  "license": "MIT",
+  "keywords": ["cooking", "meal-planning", "notion", "recipes", "shopping-list", "household"]
+}
