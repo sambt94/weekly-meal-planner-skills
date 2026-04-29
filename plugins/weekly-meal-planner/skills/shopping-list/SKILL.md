@@ -40,11 +40,32 @@ Combine ingredients across recipes. Light deduplication only — match on lowerc
 
 Don't try to merge "100g tofu" + "200g tofu" into "300g tofu" — that's lossy and the user usually wants the original quantities visible.
 
-### Step 4: Append to Shopping List DB
+### Step 4: Classify into Type buckets
+
+Before appending, assign each ingredient to one of the Shopping List's `Type` Select options. The household uses these to plan their shop route — fruit & veg in one section, dairy in another, etc.
+
+The 9 buckets and what goes in each:
+
+| Type | Goes here |
+|---|---|
+| 🥬 **Fruit & Veg** | Fresh fruit, fresh vegetables, fresh herbs, salad greens, garlic, ginger, chillis |
+| 🥛 **Dairy & Eggs** | Milk, butter, cream, yogurt, cheese, eggs |
+| 🥩 **Meat & Fish** | Fresh / frozen meat, poultry, fish, seafood, deli, bacon |
+| 🥫 **Pantry** | Rice, pasta, beans (canned/dried), lentils, oils, vinegars, canned tomatoes, stocks, flour, sugar, baking goods |
+| 🧂 **Spices & Condiments** | Whole/ground spices, salt, pepper, soy sauce, fish sauce, mustard, mayo, hot sauce, peanut butter, jam |
+| 🍞 **Bakery & Bread** | Bread, tortillas, wraps, pita, bagels, naan |
+| 🧊 **Frozen** | Frozen vegetables, frozen fruit, frozen seafood, frozen ready-meals, ice cream |
+| 🥤 **Drinks** | Juice, soft drinks, beer, wine, alcohol, soda water |
+| 🧴 **Other / Household** | Toilet paper, washing-up liquid, cling film, foil, paper towels, anything non-food |
+
+**Be lenient and pragmatic.** When something genuinely fits two buckets, pick whichever the user is more likely to grab on the same shelf (e.g. tofu → 🥬 Fruit & Veg if it's the fresh refrigerated kind in the produce aisle; 🥫 Pantry if it's shelf-stable). When unsure, default to **🧴 Other / Household** rather than guessing — friends can re-categorize in Notion in two clicks.
+
+### Step 5: Append to Shopping List DB
 
 For each aggregated item, create a new page in the Shopping List database with:
 
 - `Name` = original ingredient text
+- `Type` = the classification from Step 4 (use the exact emoji-prefixed option name — e.g. `"🥬 Fruit & Veg"`)
 - `Notes` = `"From: <recipe titles>"`
 
 (Other Shopping List DB columns like `Bought` are left at their defaults — Notion fills them in.)
@@ -57,12 +78,12 @@ When creating each Shopping List entry, parent it to the Shopping List database 
 
 Defensive: workspace-level pages need the `parent` field **omitted entirely** — passing `""` or `null` fails Notion's UUID validation. That's not the case here (we always have a real database parent), but worth knowing if you ever fall through to a workspace-level fallback.
 
-### Step 5: Summarise
+### Step 6: Summarise
 
-Tell the user what you added. Don't dump the whole list back at them — keep it tight.
+Tell the user what you added, broken down by Type. Keep it tight.
 
 ## Style
 
-- Tight summary, e.g. _"Added 24 items to the Shopping List from 6 recipes. Anything else before I stop?"_
+- Tight summary that shows the Type breakdown, e.g. _"Added 24 items from 6 recipes — 11 fruit & veg, 5 pantry, 4 dairy, 3 spices, 1 other. Anything else before I stop?"_
 - If a recipe had no `## Ingredients` block (e.g. an unverified manual entry), call it out by name — don't silently skip.
-- The skill is shop-agnostic in v1 — don't ask the user about shops or try to categorise items by store.
+- Shop-agnostic — the skill never asks about specific stores. Type buckets organize the list by category, not by which shop.
