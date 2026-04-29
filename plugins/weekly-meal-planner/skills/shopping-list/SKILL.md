@@ -24,7 +24,9 @@ Query the Recipe DB via the Notion connector:
 - Filter: `Day` is in the current week (Mon-Sun). `Day` is a Date property — filter on the date range, not on a weekday name.
 - Return: title, page ID, source URL.
 
-If the result is empty, tell the user there's nothing planned and stop.
+**Known issue (2026-04):** Cowork's `query-data-source` filter endpoint returns 400 on most calls. Fallback: ask the user to confirm what they planned this week (or check the `🗓 Planned — Kanban` view in Notion), then fetch each recipe by name via `notion-search`. Less elegant but reliable until the structured-filter path is fixed.
+
+If the result is empty (and you've confirmed the user actually planned this week), tell them there's nothing planned and stop.
 
 ### Step 2: Read each recipe's ingredients
 

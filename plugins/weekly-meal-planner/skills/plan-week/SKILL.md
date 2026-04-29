@@ -53,7 +53,13 @@ For members with no target: skip the math.
 
 ### Step 5: Dinner selection
 
-Use the Notion connector to query the Recipe Database. Filter as the user requests:
+Use the Notion connector to query the Recipe Database. **Known issue (2026-04):** Cowork's `query-data-source` filter endpoint returns `400 invalid_request_url` on most calls. Until that's fixed, fall back to the search-then-fetch pattern:
+
+1. Call `notion-search` with `data_source_url` set to the Recipe DB's collection URL and a semantic query (cuisine name, dish type, ingredient — `"Indian curry"`, `"tofu rice bowl"`, `"quick weeknight pasta"`).
+2. Fetch each candidate's properties via `notion-fetch`.
+3. Filter in memory against the user's actual constraints (Cuisine, Time, Dish Type, Last Cooked).
+
+Slower than a structured filter but reliable. When the data-source query endpoint comes back, prefer the structured filter (cleaner, faster). Filter as the user requests:
 
 - **By Cuisine** — multi-select `contains` match. Recipes can have multiple cuisines (e.g. `American + Mexican`); match on any.
 - **By Time** — `Time` is a Select with bucket values. Translate user's minute-thresholds:

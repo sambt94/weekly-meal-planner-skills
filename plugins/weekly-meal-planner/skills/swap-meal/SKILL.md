@@ -31,7 +31,7 @@ The `Day` property is a **Date** in this template — patch with an ISO date lik
 
 1. Find tonight's planned recipe (`Day` = today's date).
 2. Note its Cuisine, Time, Dish Type, and Protein per portion.
-3. Query the Recipe DB for similar recipes (same Cuisine OR same Dish Type, similar Time bucket).
+3. Query the Recipe DB for similar recipes (same Cuisine OR same Dish Type, similar Time bucket). **Known issue (2026-04):** Cowork's `query-data-source` filter endpoint returns 400 on most calls. Fall back to `notion-search` with `data_source_url` plus a semantic query (the cuisine name works well), then fetch and filter in memory.
 4. Present 3-4 options with their key properties.
 5. User picks; set `Day` on the new pick to today, clear `Day` on the old pick.
 
