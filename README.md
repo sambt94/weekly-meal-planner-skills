@@ -15,10 +15,11 @@ This repo is a **plugin marketplace**. Add it once, then install the plugin from
 
 **In Cowork:**
 
-1. Click the **Customize** menu (left sidebar).
-2. Click the **+** button → **Add marketplace from GitHub**.
-3. Enter: `sambt94/weekly-meal-planner-skills`
-4. Once added, install the **weekly-meal-planner** plugin from the marketplace.
+1. In the left sidebar, click **Connectors** (the install path is buried under here, not under Customize).
+2. Click **Manage connectors**.
+3. Click **Add a personal plugin**.
+4. Choose **Add marketplace from GitHub** and enter: `sambt94/weekly-meal-planner-skills`
+5. Once the marketplace is added, install the **weekly-meal-planner** plugin from it.
 
 **In Claude Code:**
 
