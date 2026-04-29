@@ -11,10 +11,20 @@ Six Claude skills that pair with a [Notion template](#) to run a household's wee
 
 ## Install
 
-In Cowork: **Customize → Browse plugins → Add plugin** and paste this repo URL:
+This repo is a **plugin marketplace**. Add it once, then install the plugin from it.
+
+**In Cowork:**
+
+1. Click the **Customize** menu (left sidebar).
+2. Click the **+** button → **Add marketplace from GitHub**.
+3. Enter: `sambt94/weekly-meal-planner-skills`
+4. Once added, install the **weekly-meal-planner** plugin from the marketplace.
+
+**In Claude Code:**
 
 ```
-https://github.com/sambt94/weekly-meal-planner-skills
+/plugin marketplace add sambt94/weekly-meal-planner-skills
+/plugin install weekly-meal-planner@weekly-meal-planner
 ```
 
 Plus you'll need:
